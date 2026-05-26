@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ city_name }} — {{ event_date.strftime('%d.%m.%Y') }}{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('index') }}">← к поиску</a></p>
+
+<h1>{{ city_name }} — {{ event_date.strftime('%d.%m.%Y') }}</h1>
+
+<section>
+  <h2>События ({{ events|length }})</h2>
+  {% if events %}
+    {% for e in events %}
+      <article class="card">
+        <h3>{{ e.title }}</h3>
+        <p>{{ e.summary }}</p>
+        {% if e.tags_csv %}
+          <div class="tags">
+            {% for t in e.tags_csv.split(',') %}<span class="tag">{{ t }}</span>{% endfor %}
+          </div>
+        {% endif %}
+        {% if e.url %}
+          <p><a href="{{ e.url }}" target="_blank">подробнее на KudaGo →</a></p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  {% else %}
+    <p class="muted">На эту дату событий не нашлось.</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Места ({{ places|length }})</h2>
+  {% if places %}
+    {% for p in places %}
+      <article class="card">
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
+        {% if p.tags_csv %}
+          <div class="tags">
+            {% for t in p.tags_csv.split(',') %}<span class="tag">{{ t }}</span>{% endfor %}
+          </div>
+        {% endif %}
+        {% if p.url %}
+          <p><a href="{{ p.url }}" target="_blank">подробнее на KudaGo →</a></p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  {% else %}
+    <p class="muted">Постоянных мест в этом городе не найдено.</p>
+  {% endif %}
+</section>
+{% endblock %}

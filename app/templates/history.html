@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}История поисков{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('index') }}">← на главную</a></p>
+
+<h1>История поисков</h1>
+
+{% if history %}
+  <table class="history">
+    <thead>
+      <tr>
+        <th>Дата запроса</th>
+        <th>Город</th>
+        <th>Искал на дату</th>
+        <th>Найдено</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in history %}
+        <tr>
+          <td>{{ h.timestamp.strftime('%d.%m.%Y %H:%M') }}</td>
+          <td>
+            <a href="{{ url_for('search', city=h.city, date=h.search_date.isoformat()) }}">
+              {{ h.city_name }}
+            </a>
+          </td>
+          <td>{{ h.search_date.strftime('%d.%m.%Y') }}</td>
+          <td>{{ h.results_count }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="muted">Истории пока нет.</p>
+{% endif %}
+{% endblock %}

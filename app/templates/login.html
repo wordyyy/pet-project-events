@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Вход — События городов России{% endblock %}
+
+{% block content %}
+<div class="login-card">
+  <h1>События городов России</h1>
+  <p class="subtitle">Войдите, чтобы продолжить</p>
+  <a class="btn-google" href="{{ url_for('auth.google_login') }}">
+    Войти через Google
+  </a>
+</div>
+{% endblock %}

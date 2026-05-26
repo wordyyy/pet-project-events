@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Главная — События городов России{% endblock %}
+
+{% block content %}
+<h1>Найти события и места</h1>
+
+<form action="{{ url_for('search') }}" method="get" class="search-form">
+  <label>
+    Город:
+    <select name="city" required>
+      {% for slug, ru_name in cities.items() %}
+        <option value="{{ slug }}">{{ ru_name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>
+    Дата:
+    <input type="date" name="date" required>
+  </label>
+
+  <button type="submit">Найти события</button>
+</form>
+
+<section class="recent">
+  <h2>Недавние поиски</h2>
+  {% if recent %}
+    <ul>
+      {% for r in recent %}
+        <li>
+          <a href="{{ url_for('search', city=r.city, date=r.search_date.isoformat()) }}">
+            {{ r.city_name }}, {{ r.search_date.strftime('%d.%m.%Y') }}
+          </a>
+          — {{ r.results_count }} событий
+          <span class="muted">({{ r.timestamp.strftime('%d.%m %H:%M') }})</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <p><a href="{{ url_for('history') }}">→ посмотреть всю историю</a></p>
+  {% else %}
+    <p class="muted">Поисков пока не было.</p>
+  {% endif %}
+</section>
+{% endblock %}

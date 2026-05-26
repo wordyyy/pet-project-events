@@ -1,0 +1,184 @@
+/* === Базовое === */
+* { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background: #fafafa;
+  color: #222;
+  line-height: 1.5;
+}
+
+a { color: #2563eb; }
+a:hover { color: #1d4ed8; }
+
+h1 { font-size: 28px; margin-top: 8px; }
+h2 { font-size: 20px; margin-top: 32px; border-bottom: 1px solid #e0e0e0; padding-bottom: 8px; }
+h3 { font-size: 17px; margin-top: 0; }
+
+/* === Шапка === */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.brand {
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  color: #222;
+}
+
+.user { font-size: 14px; color: #555; }
+.logout {
+  margin-left: 12px;
+  color: #c33;
+  text-decoration: none;
+}
+.logout:hover { text-decoration: underline; }
+
+.container { max-width: 900px; margin: 24px auto; padding: 0 24px; }
+
+/* === Flash-сообщения === */
+.flash {
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+.flash-error { background: #fee; color: #900; border: 1px solid #fcc; }
+
+/* === Страница логина === */
+.login-card {
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 48px 40px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.login-card h1 { margin: 0 0 8px; }
+.subtitle { color: #777; margin-bottom: 32px; }
+
+.btn-google {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #4285F4;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 15px;
+}
+.btn-google:hover { background: #357ae8; color: white; }
+
+/* === Форма поиска === */
+.search-form {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.search-form label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #444;
+}
+
+.search-form select,
+.search-form input[type="date"] {
+  display: block;
+  margin-top: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 280px;
+  background: #fff;
+}
+
+.search-form button {
+  padding: 10px 28px;
+  background: #4285F4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.search-form button:hover { background: #357ae8; }
+
+/* === Недавние поиски === */
+.recent ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.recent li {
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.recent li:last-child { border-bottom: none; }
+.muted { color: #888; font-size: 13px; }
+
+/* === Карточки событий === */
+.card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+}
+
+.card p { margin: 8px 0; color: #444; }
+
+.tags { margin-top: 10px; }
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  margin-right: 6px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  background: #f0f4ff;
+  color: #2d4373;
+  border: 1px solid #c7d4f0;
+  border-radius: 12px;
+}
+
+/* === Таблица истории === */
+table.history {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table.history th,
+table.history td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+table.history th {
+  background: #fafafa;
+  font-weight: 600;
+  font-size: 13px;
+  color: #555;
+}
+
+table.history tr:last-child td { border-bottom: none; }
+table.history tr:hover { background: #f9f9f9; }
